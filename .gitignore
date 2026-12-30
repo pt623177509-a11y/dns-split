@@ -1,0 +1,7 @@
+# 构建产物与本地配置
+/bin/
+/dist/
+/启动.app/
+/停止.app/
+/internal.list
+*.log

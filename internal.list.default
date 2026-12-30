@@ -1,0 +1,36 @@
+# internal.list —— aone-dns-split 内网列表
+# 修改后 2 秒内自动重载，无需重启服务。
+#
+# 语法：
+#   .example.com        后缀匹配：example.com 及其所有子域 -> 直接走 aOne (127.0.0.1:53)
+#   git.corp.com        精确匹配：仅该域名 -> 直接走 aOne
+#   10.0.0.0/8          内网 IP 段：仅该段 IP 的反向 PTR 查询 -> 直接走 aOne
+#   10.1.2.3            单个 IP 等同 /32
+#   # 或 ; 开头是注释
+#
+# 未命中的域名：先并发问 114.114.114.114 和 8.8.8.8，
+# 都 NXDOMAIN / SERVFAIL / REFUSED / 2s 超时 才回退问 aOne 127.0.0.1:53（自适应内网域名）。
+
+# ---- 内网 IP 段（反向 PTR 直走 aOne，默认关闭）----
+# 注意：aOne 本地 DNS 对 PTR 可能不响应，且系统会频繁反查本网段 IP，
+# 全段放开会打爆 aOne；确认有内网反查需求时再按需取消注释（建议只填具体小网段）。
+# 10.0.0.0/8
+# 172.16.0.0/12
+# 192.168.0.0/16
+
+# ---- 公司域名后缀（直走 aOne，不经过公共 DNS）----
+# 可按需增删
+.crccep.cn
+.crccep.com
+.epur.com
+.pangugyl.cn
+.panguzd.com
+.panguzd.cn
+.panguft.cn
+.tygit.com
+.tybase.com
+
+# ---- 示例 ----
+# .corp.example.com
+# git.internal.example.com
+# 10.20.30.40

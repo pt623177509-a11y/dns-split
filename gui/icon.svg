@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2F7CF6"/>
+      <stop offset="1" stop-color="#0BAFBF"/>
+    </linearGradient>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E63E9"/>
+      <stop offset="1" stop-color="#0891B2"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- macOS 风格圆角底板 -->
+  <rect x="64" y="64" width="896" height="896" rx="210" fill="url(#bg)"/>
+  <rect x="64" y="64" width="896" height="896" rx="210" fill="url(#bg2)"/>
+
+  <!-- 盾牌：DNS 保护 / 固定解析 -->
+  <g filter="url(#sh)">
+    <path d="M512 168 L812 282 V530 C812 706 686 822 512 884 C338 822 212 706 212 530 V282 Z" fill="#FFFFFF"/>
+  </g>
+  <path d="M512 220 L760 315 V530 C760 674 656 771 512 824 C368 771 264 674 264 530 V315 Z" fill="none" stroke="#1E63E9" stroke-opacity="0.14" stroke-width="14"/>
+
+  <!-- DNS 字样 -->
+  <text x="512" y="588" text-anchor="middle"
+        font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+        font-weight="700" font-size="196" letter-spacing="6" fill="url(#dot)">DNS</text>
+
+</svg>

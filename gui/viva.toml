@@ -1,0 +1,13 @@
+[app]
+name = "AOne DNS Split"
+id = "com.pangtao.aonednssplit"
+version = "0.1.7"
+executable = "aone-dns-split-gui"
+package = "."
+icon = "icon.png"
+
+[build]
+out = "../dist"
+
+[mac]
+category = "public.app-category.utilities"
